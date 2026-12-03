@@ -230,10 +230,6 @@ function cacheShare(args) {
   return value;
 }
 
-function numOrZero(value) {
-  return typeof value === 'number' ? value : 0;
-}
-
 function stamp(meta) {
   return `Prices checked ${meta.lastUpdated} · AI Cost Desk (${SITE})`;
 }
