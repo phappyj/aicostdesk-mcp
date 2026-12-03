@@ -68,6 +68,15 @@ describe('aicostdesk-mcp over stdio', () => {
     assert.doesNotMatch(text, /GPT-6\.2 Sol/);
   });
 
+  test('list_llm_models errors when a filter matches nothing', async () => {
+    const { response, text } = await server.callTool('list_llm_models', {
+      provider: 'DeepSeek',
+      tier: 'flagship'
+    });
+    assert.equal(response.result.isError, true);
+    assert.match(text, /No models match provider DeepSeek and tier flagship/);
+  });
+
   test('list_llm_models rejects an unknown provider', async () => {
     const { response, text } = await server.callTool('list_llm_models', { provider: 'Mistral' });
     assert.equal(response.result.isError, true);

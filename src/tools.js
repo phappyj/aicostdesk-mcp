@@ -285,6 +285,11 @@ function listModels(args, { dataset, meta }) {
     }
     models = models.filter((m) => m.tier === tier);
   }
+  if (models.length === 0) {
+    throw new Error(
+      `No models match${provider ? ` provider ${provider}` : ''}${tier ? ` and tier ${tier}` : ''}.`
+    );
+  }
 
   if (sort === 'input') models.sort((a, b) => a.input - b.input);
   else if (sort === 'output') models.sort((a, b) => a.output - b.output);
@@ -445,6 +450,7 @@ function compareSubscriptionVsApi(args, { dataset, meta }) {
       )}/year)`
     );
   }
+  if (plan?.note) lines.push(`Plan note            ${plan.note}`);
 
   if (diff > 0) {
     lines.push(

@@ -129,7 +129,7 @@ node bin/aicostdesk-mcp.js
 
 ```bash
 npm install
-npm test          # 31 tests: raw JSON-RPC over stdio, cost maths, fallback chain
+npm test          # 32 tests: raw JSON-RPC over stdio, cost maths, fallback chain
 npm run test:live # the official SDK client against the live price feed
 npm run sync-snapshot  # refresh data/pricing.json from the live feed
 ```
