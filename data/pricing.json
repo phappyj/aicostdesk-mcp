@@ -1,0 +1,672 @@
+{
+  "name": "AI Cost Desk pricing snapshot",
+  "source": "https://aicostdesk.com",
+  "lastUpdated": "2026-12-01",
+  "lastUpdatedLabel": "December 1, 2026",
+  "currency": "USD",
+  "units": {
+    "models": "USD per 1,000,000 tokens",
+    "plans": "USD per month"
+  },
+  "generatedFrom": "projects/ai-cost-hub/assets/pricing-data.js",
+  "models": [
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "tier": "flagship",
+      "input": 8,
+      "cachedInput": 0.4,
+      "output": 40,
+      "contextWindow": null,
+      "note": "Long context (>200K) is $16 / $60.",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "tier": "mid",
+      "input": 2,
+      "cachedInput": 0.1,
+      "output": 10,
+      "contextWindow": null,
+      "note": "Current Sol generation; long context $4 / $15.",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "tier": "mid",
+      "input": 1,
+      "cachedInput": 0.05,
+      "output": 5,
+      "contextWindow": null,
+      "note": "Long context $2 / $7.50.",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "tier": "budget",
+      "input": 0.1,
+      "cachedInput": 0.01,
+      "output": 0.5,
+      "contextWindow": null,
+      "note": "Cheapest GPT-6 family model; long context $0.20 / $0.75.",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "name": "GPT-5.4 mini",
+      "provider": "OpenAI",
+      "tier": "budget",
+      "input": 0.75,
+      "cachedInput": 0.075,
+      "output": 4.5,
+      "contextWindow": null,
+      "note": "Previous-generation mini tier.",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gpt-5.4-nano",
+      "name": "GPT-5.4 nano",
+      "provider": "OpenAI",
+      "tier": "budget",
+      "input": 0.2,
+      "cachedInput": 0.02,
+      "output": 1.25,
+      "contextWindow": null,
+      "note": "Previous-generation nano tier.",
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "tier": "flagship",
+      "input": 8,
+      "cachedInput": 0.2,
+      "output": 40,
+      "contextWindow": null,
+      "note": "Cache writes $10 (5m) / $16 (1h).",
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "tier": "flagship",
+      "input": 4,
+      "cachedInput": 0.2,
+      "output": 20,
+      "contextWindow": null,
+      "note": "Strong general reasoning at Opus tier.",
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "tier": "mid",
+      "input": 2,
+      "cachedInput": 0.1,
+      "output": 10,
+      "contextWindow": null,
+      "note": "The workhorse tier for coding and production apps.",
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "tier": "budget",
+      "input": 0.1,
+      "cachedInput": 0.01,
+      "output": 0.5,
+      "contextWindow": null,
+      "note": "Rate applies to prompts up to 100K tokens; above that $0.50 / $2.50.",
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "Google",
+      "tier": "flagship",
+      "input": 4,
+      "cachedInput": 0.2,
+      "output": 20,
+      "contextWindow": null,
+      "note": "Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "provider": "Google",
+      "tier": "flagship",
+      "input": 4,
+      "cachedInput": 0.2,
+      "output": 20,
+      "contextWindow": null,
+      "note": "Cheaper-to-run Gemini 4 reasoning; $4 / $20 standard rate since Dec 1, 2026.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "tier": "flagship",
+      "input": 3,
+      "cachedInput": 0.15,
+      "output": 15,
+      "contextWindow": null,
+      "note": "1M-token context, long-decode output.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "tier": "mid",
+      "input": 1.5,
+      "cachedInput": 0.075,
+      "output": 7.5,
+      "contextWindow": null,
+      "note": "Fast, low-cost Gemini 4 tier.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": "Google",
+      "tier": "mid",
+      "input": 0.75,
+      "cachedInput": 0.075,
+      "output": 3.75,
+      "contextWindow": null,
+      "note": "Promotional rate through Dec 31, 2026 — doubles to $1.50 / $7.50 on Jan 1, 2027.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "tier": "budget",
+      "input": 0.3,
+      "cachedInput": 0.03,
+      "output": 2.5,
+      "contextWindow": null,
+      "note": "High-volume lightweight tasks.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek Flash",
+      "provider": "DeepSeek",
+      "tier": "budget",
+      "input": 0.3,
+      "cachedInput": 0.006,
+      "output": 1.2,
+      "contextWindow": null,
+      "note": "Peak rate. Off-peak (half price): $0.15 / $0.60.",
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "tier": "mid",
+      "input": 1.32,
+      "cachedInput": 0.044,
+      "output": 3.96,
+      "contextWindow": null,
+      "note": "Peak rate. Off-peak (half price): $0.66 / $1.98.",
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "grok-4.7",
+      "name": "Grok 4.7",
+      "provider": "xAI",
+      "tier": "flagship",
+      "input": 2,
+      "cachedInput": 0.5,
+      "output": 6,
+      "contextWindow": null,
+      "note": "Prompts of 200K+ tokens are billed at $4 / $12.",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "grok-4.3",
+      "name": "Grok 4.3",
+      "provider": "xAI",
+      "tier": "mid",
+      "input": 1.25,
+      "cachedInput": 0.2,
+      "output": 2.5,
+      "contextWindow": null,
+      "note": "1M context; 200K+ prompts at $2.50 / $5.",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-11-25"
+    }
+  ],
+  "plans": [
+    {
+      "id": "chatgpt-go",
+      "name": "ChatGPT Go",
+      "vendor": "OpenAI",
+      "price": 8,
+      "annualMonthlyEquivalent": null,
+      "note": "Entry plan; may show ads.",
+      "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "chatgpt-plus",
+      "name": "ChatGPT Plus",
+      "vendor": "OpenAI",
+      "price": 20,
+      "annualMonthlyEquivalent": null,
+      "note": "GPT-6.2 models, Codex, deep research.",
+      "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "chatgpt-pro-100",
+      "name": "ChatGPT Pro 100",
+      "vendor": "OpenAI",
+      "price": 100,
+      "annualMonthlyEquivalent": null,
+      "note": "Higher Work and Codex usage.",
+      "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "chatgpt-pro-200",
+      "name": "ChatGPT Pro 200",
+      "vendor": "OpenAI",
+      "price": 200,
+      "annualMonthlyEquivalent": null,
+      "note": "More usage; GPT-6.2 Sol in Codex.",
+      "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-pro",
+      "name": "Claude Pro",
+      "vendor": "Anthropic",
+      "price": 20,
+      "annualMonthlyEquivalent": 17,
+      "note": "$17/mo if billed annually ($200 up front).",
+      "sourceUrl": "https://www.anthropic.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-max",
+      "name": "Claude Max",
+      "vendor": "Anthropic",
+      "price": 100,
+      "annualMonthlyEquivalent": null,
+      "note": "5x Pro usage + $100/mo API credits.",
+      "sourceUrl": "https://www.anthropic.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "claude-ultra",
+      "name": "Claude Ultra",
+      "vendor": "Anthropic",
+      "price": 200,
+      "annualMonthlyEquivalent": null,
+      "note": "10x Pro weekly usage, no 5-hour cap.",
+      "sourceUrl": "https://www.anthropic.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "google-ai-plus",
+      "name": "Google AI Plus",
+      "vendor": "Google",
+      "price": 4.99,
+      "annualMonthlyEquivalent": null,
+      "note": "2x free usage, 400GB storage.",
+      "sourceUrl": "https://one.google.com/intl/en_us/about/google-ai-plans/",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "google-ai-pro",
+      "name": "Google AI Pro",
+      "vendor": "Google",
+      "price": 19.99,
+      "annualMonthlyEquivalent": 16.67,
+      "note": "$199.99/yr annual option, 5TB storage.",
+      "sourceUrl": "https://one.google.com/intl/en_us/about/google-ai-plans/",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "google-ai-ultra-5x",
+      "name": "Google AI Ultra (5x)",
+      "vendor": "Google",
+      "price": 99.99,
+      "annualMonthlyEquivalent": null,
+      "note": "5x Pro usage.",
+      "sourceUrl": "https://one.google.com/intl/en_us/about/google-ai-plans/",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "copilot-pro",
+      "name": "GitHub Copilot Pro",
+      "vendor": "GitHub",
+      "price": 10,
+      "annualMonthlyEquivalent": null,
+      "note": "Includes $15/mo in AI credits.",
+      "sourceUrl": "https://github.com/features/copilot/plans",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "copilot-pro-plus",
+      "name": "GitHub Copilot Pro+",
+      "vendor": "GitHub",
+      "price": 39,
+      "annualMonthlyEquivalent": null,
+      "note": "Premium models + $70/mo credits.",
+      "sourceUrl": "https://github.com/features/copilot/plans",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "cursor-plus",
+      "name": "Cursor Plus",
+      "vendor": "Cursor",
+      "price": 8,
+      "annualMonthlyEquivalent": null,
+      "note": "Grok models only on this tier.",
+      "sourceUrl": "https://cursor.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "cursor-premium",
+      "name": "Cursor Premium",
+      "vendor": "Cursor",
+      "price": 30,
+      "annualMonthlyEquivalent": null,
+      "note": "4x Plus usage; 3rd-party models at API price.",
+      "sourceUrl": "https://cursor.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "cursor-super",
+      "name": "Cursor Super",
+      "vendor": "Cursor",
+      "price": 100,
+      "annualMonthlyEquivalent": null,
+      "note": "15x Plus usage.",
+      "sourceUrl": "https://cursor.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "mj-basic",
+      "name": "Midjourney Basic",
+      "vendor": "Midjourney",
+      "price": 10,
+      "annualMonthlyEquivalent": 8,
+      "note": "3.3 fast hours/mo.",
+      "sourceUrl": "https://www.midjourney.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "mj-standard",
+      "name": "Midjourney Standard",
+      "vendor": "Midjourney",
+      "price": 30,
+      "annualMonthlyEquivalent": 24,
+      "note": "15 fast hours + unlimited Relax images.",
+      "sourceUrl": "https://www.midjourney.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "mj-pro",
+      "name": "Midjourney Pro",
+      "vendor": "Midjourney",
+      "price": 60,
+      "annualMonthlyEquivalent": 48,
+      "note": "Stealth mode, 30 fast hours.",
+      "sourceUrl": "https://www.midjourney.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "runway-standard",
+      "name": "Runway Standard",
+      "vendor": "Runway",
+      "price": 15,
+      "annualMonthlyEquivalent": 12,
+      "note": "625 credits/mo.",
+      "sourceUrl": "https://runwayml.com/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "runway-pro",
+      "name": "Runway Pro",
+      "vendor": "Runway",
+      "price": 35,
+      "annualMonthlyEquivalent": 28,
+      "note": "2,250 credits/mo.",
+      "sourceUrl": "https://runwayml.com/pricing",
+      "lastChecked": "2026-11-25"
+    }
+  ],
+  "imageModels": [
+    {
+      "id": "gpt-image-2.6",
+      "name": "GPT Image 2.6",
+      "provider": "OpenAI",
+      "variants": {
+        "low": 0.025,
+        "medium": 0.043,
+        "high": 0.053
+      },
+      "note": "1024x1024, output tokens only ($30 / 1M image output tokens).",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/image-generation",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "nano-banana-2.1",
+      "name": "Nano Banana 2.1 (Gemini)",
+      "provider": "Google",
+      "variants": {
+        "1K": 0.0336,
+        "2K": 0.0504,
+        "4K": 0.113
+      },
+      "note": "gemini-nano-banana-2.1.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "nano-banana-2",
+      "name": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+      "provider": "Google",
+      "variants": {
+        "1K": 0.067,
+        "2K": 0.101,
+        "4K": 0.151
+      },
+      "note": "gemini-3.1-flash-image.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "grok-imagine-2.0",
+      "name": "Grok Imagine Image 2.0",
+      "provider": "xAI",
+      "variants": {
+        "standard": 0.04
+      },
+      "note": "Flat per image.",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "grok-imagine",
+      "name": "Grok Imagine Image",
+      "provider": "xAI",
+      "variants": {
+        "standard": 0.02
+      },
+      "note": "Flat per image (previous generation).",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-11-25"
+    }
+  ],
+  "videoModels": [
+    {
+      "id": "grok-video-lite",
+      "name": "Grok Imagine Video 1.5 Lite",
+      "provider": "xAI",
+      "perSecond": 0.02,
+      "note": "Cheapest per-second video API we track.",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "grok-video-1.5",
+      "name": "Grok Imagine Video 1.5",
+      "provider": "xAI",
+      "perSecond": 0.08,
+      "note": "Higher quality tier.",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "gemini-omni-1.2",
+      "name": "Gemini Omni 1.2 Flash (720p)",
+      "provider": "Google",
+      "perSecond": 0.07,
+      "note": "Effective rate incl. native audio; 4K is about $0.21/s.",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "lastChecked": "2026-11-25"
+    }
+  ],
+  "upcomingChanges": [
+    {
+      "effective": "2027-01-01",
+      "affectedModels": [
+        "gemini-3.8-flash"
+      ],
+      "before": {
+        "input": 0.75,
+        "output": 3.75
+      },
+      "after": {
+        "input": 1.5,
+        "output": 7.5
+      },
+      "summary": "Gemini 3.8 Flash: $0.75 / $3.75 → $1.50 / $7.50 per 1M tokens"
+    }
+  ],
+  "recentChanges": [
+    {
+      "date": "2026-12-01",
+      "summary": "Gemini 4 Carbon and Gemini 4 Argon left promotional pricing: $2.00 / $10.00 became $4.00 / $20.00 per 1M tokens, and cached input doubled from $0.10 to $0.20."
+    },
+    {
+      "date": "2026-11-18",
+      "summary": "DeepSeek stopped billing server-side search and fetch tool calls separately; results now bill as model tokens."
+    }
+  ],
+  "sources": {
+    "openai": {
+      "label": "OpenAI API pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "checked": "2026-11-25"
+    },
+    "openaiChatGpt": {
+      "label": "OpenAI ChatGPT plans + Pro tier help article",
+      "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "checked": "2026-11-25"
+    },
+    "anthropic": {
+      "label": "Anthropic model pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked": "2026-11-25"
+    },
+    "anthropicPlans": {
+      "label": "Claude plans and pricing",
+      "url": "https://www.anthropic.com/pricing",
+      "checked": "2026-11-25"
+    },
+    "google": {
+      "label": "Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked": "2026-12-01"
+    },
+    "googlePlans": {
+      "label": "Google AI plans (Google One)",
+      "url": "https://one.google.com/intl/en_us/about/google-ai-plans/",
+      "checked": "2026-11-25"
+    },
+    "googleImage": {
+      "label": "Gemini image model pricing (Nano Banana)",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked": "2026-11-25"
+    },
+    "googleVideo": {
+      "label": "Gemini video model pricing (Omni / Genie)",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "checked": "2026-11-25"
+    },
+    "deepseek": {
+      "label": "DeepSeek models and pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "checked": "2026-11-25"
+    },
+    "xai": {
+      "label": "xAI models and pricing",
+      "url": "https://docs.x.ai/docs/models",
+      "checked": "2026-11-25"
+    },
+    "openaiImage": {
+      "label": "OpenAI image pricing + cost calculator",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "checked": "2026-11-25"
+    },
+    "githubCopilot": {
+      "label": "GitHub Copilot plans",
+      "url": "https://github.com/features/copilot/plans",
+      "checked": "2026-11-25"
+    },
+    "cursor": {
+      "label": "Cursor pricing",
+      "url": "https://cursor.com/pricing",
+      "checked": "2026-11-25"
+    },
+    "midjourney": {
+      "label": "Midjourney subscription plans",
+      "url": "https://www.midjourney.com/pricing",
+      "checked": "2026-11-25"
+    },
+    "runway": {
+      "label": "Runway pricing",
+      "url": "https://runwayml.com/pricing",
+      "checked": "2026-11-25"
+    }
+  }
+}

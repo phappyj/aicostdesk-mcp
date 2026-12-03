@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.phappyj/aicostdesk-mcp",
+  "title": "AI Cost Desk",
+  "description": "LLM API prices checked against vendor pages, monthly cost math and subscription break-even.",
+  "repository": {
+    "url": "https://github.com/phappyj/aicostdesk-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://aicostdesk.com",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "aicostdesk-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

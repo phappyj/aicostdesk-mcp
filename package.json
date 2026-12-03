@@ -1,0 +1,51 @@
+{
+  "name": "aicostdesk-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for AI Cost Desk: verified LLM API prices, API cost math and subscription-vs-API break-even for Claude, Cursor and any MCP client.",
+  "mcpName": "io.github.phappyj/aicostdesk-mcp",
+  "type": "module",
+  "bin": {
+    "aicostdesk-mcp": "bin/aicostdesk-mcp.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "llm",
+    "pricing",
+    "cost",
+    "openai",
+    "anthropic",
+    "gemini"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phappyj/aicostdesk-mcp.git"
+  },
+  "homepage": "https://aicostdesk.com",
+  "bugs": {
+    "url": "https://github.com/phappyj/aicostdesk-mcp/issues"
+  },
+  "scripts": {
+    "start": "node bin/aicostdesk-mcp.js",
+    "test": "node --test test/",
+    "sync-snapshot": "node scripts/sync-snapshot.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
