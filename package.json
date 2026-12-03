@@ -42,8 +42,8 @@
   },
   "scripts": {
     "start": "node bin/aicostdesk-mcp.js",
-    "test": "node --test test/",
-    "sync-snapshot": "node scripts/sync-snapshot.mjs"
+    "test": "node --test test/*.test.mjs",
+    "sync-snapshot": "node scripts/build-snapshot.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"
