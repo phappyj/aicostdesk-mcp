@@ -14,6 +14,12 @@ Anthropic, Google, DeepSeek and xAI, each rate read from the provider's own pric
 The JSON this server reads is the same file the site's calculators use, so a desk number and a
 server number cannot disagree.
 
+## Try it without installing
+
+Listed on Glama: [phappyj/aicostdesk-mcp](https://glama.ai/mcp/servers/phappyj/aicostdesk-mcp) —
+where you can browse the four tools, read each schema and its quality score, and test the server
+online with [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to a client.
+
 ## Tools
 
 | Tool | What it does | Main inputs |
