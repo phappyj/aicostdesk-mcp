@@ -33,36 +33,57 @@ export const TOOLS = [
     description:
       'Lists the LLM API models AI Cost Desk tracks (20 models from OpenAI, Anthropic, Google, ' +
       'DeepSeek and xAI) with input, cached-input and output prices per 1,000,000 tokens, the date ' +
-      'each price was last checked and any scheduled price change. Use it to see which models and ' +
-      'ids exist before calling the cost tools.',
+      'each price was last read from the provider\'s own page, and any scheduled price change. ' +
+      'Use it to look up a model id or to scan the price table before a cost call (calculate_api_cost, ' +
+      'compare_two_models, compare_subscription_vs_api); it answers questions about the table itself, ' +
+      'not about a workload. Returns a Markdown table of model, id, provider, tier, input, cached ' +
+      'input, output and checked date, then per-model caveat notes and scheduled changes, then the ' +
+      'date of the data. Prices are USD list prices, standard tier. Read-only: it writes nothing ' +
+      'and the only network read is the public price file. provider and tier apply together; an ' +
+      'unknown provider, or filters that match nothing, return an error naming the valid values ' +
+      'instead of an empty table.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
         provider: {
           type: 'string',
-          description: 'Only models from this provider (OpenAI, Anthropic, Google, DeepSeek, xAI).'
+          description:
+            'Only models from this provider. One of OpenAI, Anthropic, Google, DeepSeek, xAI ' +
+            '(case-insensitive exact name). Default: all providers.'
         },
         tier: {
           type: 'string',
           enum: ['flagship', 'mid', 'budget'],
-          description: 'Only models in this tier.'
+          description:
+            'Only models in this price tier: flagship (the vendor\'s top model), mid, or budget. ' +
+            'Default: all tiers.'
         },
         sort: {
           type: 'string',
           enum: ['provider', 'input', 'output', 'name'],
-          description: 'Sort order. Default "provider" (the order used on aicostdesk.com).'
+          description:
+            'Sort order: provider (default, the order used on aicostdesk.com), input or output ' +
+            '(cheapest first), name (A-Z).',
+          default: 'provider'
         },
         limit: {
           type: 'integer',
           minimum: 1,
           maximum: 100,
-          description: 'Return at most this many models.'
+          description: 'Return at most this many models after sorting. Default: all matches.'
         },
         include_notes: {
           type: 'boolean',
           description:
             'Include each model\'s caveat note (long-context surcharges, off-peak rates, ' +
-            'promotional end dates). Default true.'
+            'promotional end dates). Default true; set false for a shorter table.',
+          default: true
         }
       },
       additionalProperties: false
@@ -72,49 +93,89 @@ export const TOOLS = [
     name: 'calculate_api_cost',
     title: 'Calculate monthly API cost',
     description:
-      'Calculates what an LLM API workload costs per month and per year from input/output tokens ' +
-      'per request, requests per day and the share of input served from cache, and names the ' +
-      'cheapest alternatives for the same workload. Mirrors https://aicostdesk.com/llm-api-calculator.',
+      'Calculates what one LLM API model costs for a workload: the monthly bill, the same bill per ' +
+      'day, per year and per request, plus the cheapest other models for the same workload. ' +
+      'Use it for "what will this workload cost on model X"; for a subscription versus metered ' +
+      'API use compare_subscription_vs_api, for two named models side by side use ' +
+      'compare_two_models, and call list_llm_models first when the id is unknown. Returns ' +
+      'Markdown: the model\'s input, cached-input and output rates per 1M tokens; the workload ' +
+      'priced; Monthly cost, Per day, Per year and Per request in USD; cache savings when ' +
+      'cache_hit_rate is above 0; up to alternatives cheaper models with monthly cost and percent ' +
+      'saved (cost only, quality not compared); any scheduled price change; and the price-check ' +
+      'date. Read-only and deterministic: same arguments give the same numbers, nothing is ' +
+      'written, and the only network read is the public price file; an unknown or ambiguous model ' +
+      'returns an error naming the ids to retry with. Prices are USD list prices, standard tier, ' +
+      'without long-context surcharges, batch discounts or taxes. Mirrors ' +
+      'https://aicostdesk.com/llm-api-calculator.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
         model: {
           type: 'string',
-          description: 'Model id or name, e.g. "gpt-6.2-sol" or "Claude Sonnet 5.5".'
+          description:
+            'Model id or name from AI Cost Desk, e.g. "gpt-6.2-sol", "claude-sonnet-5.5" or ' +
+            '"Claude Sonnet 5.5". Case and punctuation are ignored; a partial name resolves only ' +
+            'when it matches exactly one model, otherwise the error lists the candidates. Get ' +
+            'current ids from list_llm_models.',
+          examples: ['gpt-6.2-sol', 'claude-sonnet-5.5', 'Gemini 4 Carbon']
         },
         input_tokens: {
           type: 'number',
           minimum: 0,
-          description: 'Input tokens per request. Default 1500.'
+          description:
+            'Input (prompt) tokens per single request, including system prompt and conversation ' +
+            'so far. cache_hit_rate discounts these tokens only. Default 1500.',
+          default: 1500,
+          examples: [4000]
         },
         output_tokens: {
           type: 'number',
           minimum: 0,
-          description: 'Output tokens per request. Default 500.'
+          description: 'Output (completion) tokens per single request. Default 500.',
+          default: 500,
+          examples: [800]
         },
         requests_per_day: {
           type: 'number',
           minimum: 0,
-          description: 'Requests (or messages, jobs) per day. Default 1000.'
+          description:
+            'Requests (messages, jobs, API calls) per day. Multiplied by days_per_month for the ' +
+            'monthly volume. Default 1000.',
+          default: 1000,
+          examples: [2000]
         },
         days_per_month: {
           type: 'integer',
           minimum: 1,
           maximum: 31,
-          description: 'Billing days per month. Default 30.'
+          description: 'Billing days in a month, 1-31. Default 30.',
+          default: 30
         },
         cache_hit_rate: {
           type: 'number',
           minimum: 0,
           maximum: 100,
           description:
-            'Share of input tokens served from prompt cache, 0-1 (0.9) or percent (90). Default 0.'
+            'Share of the input tokens served from the provider\'s prompt cache, given as a ' +
+            'fraction 0-1 (0.9) or a percent 0-100 (90). Only input tokens are discounted, at the ' +
+            'model\'s cached-input rate; output is never cached. Default 0 (no caching).',
+          default: 0,
+          examples: [0.9]
         },
         alternatives: {
           type: 'integer',
           minimum: 0,
           maximum: 5,
-          description: 'How many cheaper alternative models to show. Default 3.'
+          description:
+            'How many cheaper models to list for the same workload, 0-5. 0 skips the list. ' +
+            'Default 3.',
+          default: 3
         }
       },
       required: ['model'],
@@ -127,54 +188,81 @@ export const TOOLS = [
     description:
       'Compares a flat monthly AI subscription (ChatGPT Plus $20, Claude Pro $20, Cursor, ' +
       'Copilot and others, or any custom monthly price) with pay-per-token API cost at a given ' +
-      'daily message volume, and gives the break-even messages per day. Mirrors ' +
-      'https://aicostdesk.com/subscription-vs-api.',
+      'daily message volume, and gives the break-even messages per day. Use it when the question ' +
+      'is "keep the subscription or move this traffic to the API"; for the cost of API traffic ' +
+      'alone use calculate_api_cost, and to compare two API models use compare_two_models. ' +
+      'Returns USD monthly and yearly cost for both options, which one is cheaper at that volume ' +
+      'and by how much, the break-even volume in messages per month and per day, a table of API ' +
+      'cost at 10, 40, 150, 600 and the requested messages per day, and the date the prices were ' +
+      'checked. Plan prices are the vendor\'s USD monthly list prices; what a plan includes ' +
+      'beyond tokens (app, file and image tools, rate limits, usage cap) is described but not ' +
+      'priced. Read-only and deterministic. Mirrors https://aicostdesk.com/subscription-vs-api.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
         plan: {
           type: 'string',
           description:
-            'Plan id or name from AI Cost Desk, e.g. "claude-pro", "ChatGPT Plus", "Cursor Premium".'
+            'Plan id or name from AI Cost Desk, e.g. "claude-pro", "ChatGPT Plus", ' +
+            '"Cursor Premium". Omit it and give monthly_price for a plan that is not in the list.',
+          examples: ['ChatGPT Plus', 'claude-pro']
         },
         monthly_price: {
           type: 'number',
           minimum: 0,
           description:
-            'Use this monthly price instead of / together with a known plan (USD per month).'
+            'Flat plan price in USD per month. Replaces the known plan\'s price when both are ' +
+            'given, and is required when plan is omitted.',
+          examples: [20]
         },
         model: {
           type: 'string',
           description:
-            'API model to compare against. Defaults to the plan vendor\'s mid-tier model ' +
-            '(e.g. Claude Pro → claude-sonnet-5.5).'
+            'API model to compare against. Default: the plan vendor\'s mid-tier model ' +
+            '(e.g. Claude Pro → claude-sonnet-5.5), or a mid-tier model for a custom price.'
         },
         messages_per_day: {
           type: 'number',
           minimum: 0,
-          description: 'Chat messages (or requests) per day. Default 40.'
+          description:
+            'Chat messages (or requests) per day at this plan\'s volume. Default 40.',
+          default: 40,
+          examples: [60]
         },
         input_tokens: {
           type: 'number',
           minimum: 0,
-          description: 'Input tokens per message, including the conversation so far. Default 900.'
+          description:
+            'Input tokens per message, including the conversation so far. Default 900.',
+          default: 900
         },
         output_tokens: {
           type: 'number',
           minimum: 0,
-          description: 'Output tokens per message. Default 700.'
+          description: 'Output tokens per message. Default 700.',
+          default: 700
         },
         cache_hit_rate: {
           type: 'number',
           minimum: 0,
           maximum: 100,
-          description: 'Share of input tokens served from prompt cache, 0-1 or percent. Default 0.'
+          description:
+            'Share of the input tokens served from prompt cache, as a fraction 0-1 or a percent ' +
+            '0-100. Only input tokens are discounted. Default 0.',
+          default: 0
         },
         days_per_month: {
           type: 'integer',
           minimum: 1,
           maximum: 31,
-          description: 'Days per month you use it. Default 30.'
+          description: 'Days per month you use the plan, 1-31. Default 30.',
+          default: 30
         }
       },
       additionalProperties: false
@@ -184,23 +272,68 @@ export const TOOLS = [
     name: 'compare_two_models',
     title: 'Compare the cost of two models',
     description:
-      'Compares the monthly, yearly and per-request cost of two LLM API models for the same ' +
-      'workload and states how much cheaper one is. Mirrors the head-to-head pages at ' +
-      'https://aicostdesk.com/compare/.',
+      'Compares the cost of two LLM API models on the same workload — monthly, yearly and per ' +
+      'request for each — and states how much cheaper one is in dollars, percent and per year. ' +
+      'Use it when the two models are already chosen; to find the cheapest model overall for a ' +
+      'workload use calculate_api_cost with alternatives, and for a subscription versus API ' +
+      'question use compare_subscription_vs_api. Returns a side-by-side table (rates per 1M ' +
+      'tokens, monthly, per request, yearly), the cheaper model\'s monthly and yearly saving, ' +
+      'each model\'s caveat notes, scheduled price changes, and the date the prices were checked, ' +
+      'all in USD list prices, standard tier. Read-only and deterministic. An unknown model name ' +
+      'is an error listing the valid ids. Cost only — quality, latency, context and rate limits ' +
+      'are not compared. Mirrors https://aicostdesk.com/compare/.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
-        model_a: { type: 'string', description: 'First model id or name.' },
-        model_b: { type: 'string', description: 'Second model id or name.' },
-        input_tokens: { type: 'number', minimum: 0, description: 'Input tokens per request. Default 1500.' },
-        output_tokens: { type: 'number', minimum: 0, description: 'Output tokens per request. Default 500.' },
-        requests_per_day: { type: 'number', minimum: 0, description: 'Requests per day. Default 1000.' },
-        days_per_month: { type: 'integer', minimum: 1, maximum: 31, description: 'Days per month. Default 30.' },
+        model_a: {
+          type: 'string',
+          description: 'First model id or name, as accepted by calculate_api_cost\'s model.',
+          examples: ['claude-sonnet-5.5']
+        },
+        model_b: {
+          type: 'string',
+          description: 'Second model id or name, as accepted by calculate_api_cost\'s model.',
+          examples: ['gpt-6.2-sol']
+        },
+        input_tokens: {
+          type: 'number',
+          minimum: 0,
+          description: 'Input tokens per request, the same for both models. Default 1500.',
+          default: 1500
+        },
+        output_tokens: {
+          type: 'number',
+          minimum: 0,
+          description: 'Output tokens per request, the same for both models. Default 500.',
+          default: 500
+        },
+        requests_per_day: {
+          type: 'number',
+          minimum: 0,
+          description: 'Requests per day. Default 1000.',
+          default: 1000
+        },
+        days_per_month: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 31,
+          description: 'Billing days in a month, 1-31. Default 30.',
+          default: 30
+        },
         cache_hit_rate: {
           type: 'number',
           minimum: 0,
           maximum: 100,
-          description: 'Share of input tokens served from prompt cache, 0-1 or percent. Default 0.'
+          description:
+            'Share of the input tokens served from prompt cache, as a fraction 0-1 or a percent ' +
+            '0-100, applied to both models. Default 0.',
+          default: 0
         }
       },
       required: ['model_a', 'model_b'],
