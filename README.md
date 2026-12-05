@@ -1,5 +1,7 @@
 # aicostdesk-mcp
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/phappyj/aicostdesk-mcp) [<img src="https://serverdex.io/brand/badge.svg" alt="AI Cost Desk — listed on Serverdex" height="20">](https://serverdex.io/server/io-github-phappyj-aicostdesk-mcp?utm_source=badge)
+
 An MCP server for **what AI actually costs**: LLM API prices, monthly bills, and the break-even
 between a $20 subscription and pay-per-token.
 
@@ -30,7 +32,9 @@ online with [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to 
 | `compare_two_models` | Two models on the same workload, side by side, with the monthly difference. | `model_a`, `model_b`, `input_tokens`, `output_tokens`, `requests_per_day` |
 
 Results are Markdown: a short table or a few labelled numbers, the date the prices were checked,
-and the page on aicostdesk.com that shows the same calculation.
+and the page on aicostdesk.com that shows the same calculation. Every tool is annotated
+`readOnlyHint`, so a client can call it without asking for permission; nothing is written, and the
+only network read is the public price file.
 
 ## Install
 
@@ -49,8 +53,9 @@ Windows: `%APPDATA%\Claude\claude_desktop_config.json`), then restart Claude:
 }
 ```
 
-> Until the package is on the npm registry, run it straight from GitHub with
-> `"args": ["-y", "github:phappyj/aicostdesk-mcp"]`. Both forms need Node 18.17+.
+Listed on npm and on the [official MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.phappyj/aicostdesk-mcp`. The GitHub form (`"args": ["-y", "github:phappyj/aicostdesk-mcp"]`)
+works too. Both need Node 18.17+.
 
 **Cursor** — the same block in `~/.cursor/mcp.json` (or Settings → MCP → Add new MCP server,
 type `command`):
@@ -146,5 +151,6 @@ framing or schemas fails the build without an SDK in the loop.
 
 ## License
 
-MIT. Data is collected from public vendor pricing pages; the vendors own their pricing. Not
-affiliated with OpenAI, Anthropic, Google, DeepSeek, xAI, Cursor or GitHub.
+MIT — see [LICENSE](LICENSE). The price snapshot in `data/pricing.json` is a copy of public vendor
+pricing pages published by AI Cost Desk; the vendors own their pricing. Not affiliated with OpenAI,
+Anthropic, Google, DeepSeek, xAI, Cursor or GitHub.

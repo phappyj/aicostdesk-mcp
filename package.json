@@ -1,6 +1,6 @@
 {
   "name": "aicostdesk-mcp",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "MCP server for AI Cost Desk: verified LLM API prices, API cost math and subscription-vs-API break-even for Claude, Cursor and any MCP client.",
   "mcpName": "io.github.phappyj/aicostdesk-mcp",
   "type": "module",

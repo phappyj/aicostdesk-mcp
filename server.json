@@ -7,13 +7,13 @@
     "url": "https://github.com/phappyj/aicostdesk-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.2",
   "websiteUrl": "https://aicostdesk.com",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "aicostdesk-mcp",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
