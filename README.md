@@ -2,6 +2,8 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/phappyj/aicostdesk-mcp) [<img src="https://serverdex.io/brand/badge.svg" alt="AI Cost Desk — listed on Serverdex" height="20">](https://serverdex.io/server/io-github-phappyj-aicostdesk-mcp?utm_source=badge)
 
+[![AI Cost Desk MCP server](https://mcprush.com/badge/ai-cost-desk-mcp/card.svg)](https://mcprush.com/to/ai-cost-desk-mcp?ref=badge)
+
 An MCP server for **what AI actually costs**: LLM API prices, monthly bills, and the break-even
 between a $20 subscription and pay-per-token.
 
