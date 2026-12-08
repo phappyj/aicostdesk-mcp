@@ -13,7 +13,7 @@ It answers three questions inside Claude Desktop, Cursor, Claude Code or any MCP
 - "What would 3,000 requests a day at 1,500 in / 500 out cost me per month, and which model is cheaper?"
 - "I send 60 messages a day — is ChatGPT Plus at $20 or paying for the API the better deal?"
 
-Every figure comes from [AI Cost Desk](https://aicostdesk.com): 20 LLM API models from OpenAI,
+Every figure comes from [AI Cost Desk](https://aicostdesk.com): 21 LLM API models from OpenAI,
 Anthropic, Google, DeepSeek and xAI, each rate read from the provider's own pricing page and dated.
 The JSON this server reads is the same file the site's calculators use, so a desk number and a
 server number cannot disagree.
@@ -28,7 +28,7 @@ online with [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to 
 
 | Tool | What it does | Main inputs |
 | --- | --- | --- |
-| `list_llm_models` | Lists the 20 models with input, cached-input and output price per 1M tokens, the day each was checked, and scheduled price changes. | `provider`, `tier`, `sort`, `limit` |
+| `list_llm_models` | Lists the 21 models with input, cached-input and output price per 1M tokens, the day each was checked, and scheduled price changes. | `provider`, `tier`, `sort`, `limit` |
 | `calculate_api_cost` | Monthly and yearly bill for a workload on one model, per-request cost, and the cheapest alternatives for the same tokens. | `model`, `input_tokens`, `output_tokens`, `requests_per_day`, `days_per_month`, `cache_hit_rate` |
 | `compare_subscription_vs_api` | A flat plan (ChatGPT Plus, Claude Pro, Cursor, …) versus metered API at a daily message volume, with the break-even volume. | `plan` or `monthly_price`, `model`, `messages_per_day`, `input_tokens`, `output_tokens` |
 | `compare_two_models` | Two models on the same workload, side by side, with the monthly difference. | `model_a`, `model_b`, `input_tokens`, `output_tokens`, `requests_per_day` |
