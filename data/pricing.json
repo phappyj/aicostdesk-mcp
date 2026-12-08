@@ -1,8 +1,8 @@
 {
   "name": "AI Cost Desk pricing snapshot",
   "source": "https://aicostdesk.com",
-  "lastUpdated": "2026-12-01",
-  "lastUpdatedLabel": "December 1, 2026",
+  "lastUpdated": "2026-12-08",
+  "lastUpdatedLabel": "December 8, 2026",
   "currency": "USD",
   "units": {
     "models": "USD per 1,000,000 tokens",
@@ -19,9 +19,9 @@
       "cachedInput": 0.4,
       "output": 40,
       "contextWindow": null,
-      "note": "Long context (>200K) is $16 / $60.",
+      "note": "Long context (>272K) is $16 / $60; cache writes $10 (30m) / $20 (12h).",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gpt-6.2-sol",
@@ -32,9 +32,9 @@
       "cachedInput": 0.1,
       "output": 10,
       "contextWindow": null,
-      "note": "Current Sol generation; long context $4 / $15.",
+      "note": "Long context (>272K) $4 / $15; cache writes $2.50 (30m) / $5.00 (12h).",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gpt-6.1-terra",
@@ -45,9 +45,9 @@
       "cachedInput": 0.05,
       "output": 5,
       "contextWindow": null,
-      "note": "Long context $2 / $7.50.",
+      "note": "Long context (>272K) $2 / $7.50.",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gpt-6-luna",
@@ -58,9 +58,9 @@
       "cachedInput": 0.01,
       "output": 0.5,
       "contextWindow": null,
-      "note": "Cheapest GPT-6 family model; long context $0.20 / $0.75.",
+      "note": "Cheapest GPT-6 family model; long context (>272K) $0.20 / $0.75.",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gpt-5.4-mini",
@@ -73,7 +73,7 @@
       "contextWindow": null,
       "note": "Previous-generation mini tier.",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gpt-5.4-nano",
@@ -86,7 +86,7 @@
       "contextWindow": null,
       "note": "Previous-generation nano tier.",
       "sourceUrl": "https://developers.openai.com/api/docs/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-fable-5.2",
@@ -99,7 +99,7 @@
       "contextWindow": null,
       "note": "Cache writes $10 (5m) / $16 (1h).",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-opus-5.5",
@@ -110,9 +110,9 @@
       "cachedInput": 0.2,
       "output": 20,
       "contextWindow": null,
-      "note": "Strong general reasoning at Opus tier.",
+      "note": "Strong general reasoning at Opus tier; cache writes $5 (5m) / $8 (1h).",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-sonnet-5.5",
@@ -123,9 +123,9 @@
       "cachedInput": 0.1,
       "output": 10,
       "contextWindow": null,
-      "note": "The workhorse tier for coding and production apps.",
+      "note": "The workhorse tier for coding and production apps; cache writes $2.50 (5m) / $4 (1h).",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-haiku-5.5",
@@ -138,7 +138,7 @@
       "contextWindow": null,
       "note": "Rate applies to prompts up to 100K tokens; above that $0.50 / $2.50.",
       "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-4-carbon",
@@ -149,9 +149,9 @@
       "cachedInput": 0.2,
       "output": 20,
       "contextWindow": null,
-      "note": "Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026.",
+      "note": "Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026. Implicit caching only.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-4-argon",
@@ -162,9 +162,9 @@
       "cachedInput": 0.2,
       "output": 20,
       "contextWindow": null,
-      "note": "Cheaper-to-run Gemini 4 reasoning; $4 / $20 standard rate since Dec 1, 2026.",
+      "note": "Retired Dec 15, 2026: requests route to Gemini 4 Carbon at the same $4 / $20. Implicit caching only.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-4-neon",
@@ -175,9 +175,9 @@
       "cachedInput": 0.15,
       "output": 15,
       "contextWindow": null,
-      "note": "1M-token context, long-decode output.",
+      "note": "1M-token context, long-decode output; implicit caching only, no cache-write fee.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-4-hydrogen",
@@ -188,9 +188,9 @@
       "cachedInput": 0.075,
       "output": 7.5,
       "contextWindow": null,
-      "note": "Fast, low-cost Gemini 4 tier.",
+      "note": "Fast, low-cost Gemini 4 tier; implicit caching only, no cache-write fee.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-3.8-flash",
@@ -203,7 +203,7 @@
       "contextWindow": null,
       "note": "Promotional rate through Dec 31, 2026 — doubles to $1.50 / $7.50 on Jan 1, 2027.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-3.5-flash-lite",
@@ -216,7 +216,7 @@
       "contextWindow": null,
       "note": "High-volume lightweight tasks.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-      "lastChecked": "2026-12-01"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "deepseek-flash",
@@ -227,9 +227,9 @@
       "cachedInput": 0.006,
       "output": 1.2,
       "contextWindow": null,
-      "note": "Peak rate. Off-peak (half price): $0.15 / $0.60.",
+      "note": "Peak rate. Off-peak (half price): $0.15 / $0.60. Peak is 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri.",
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "deepseek-v4-pro",
@@ -240,9 +240,9 @@
       "cachedInput": 0.044,
       "output": 3.96,
       "contextWindow": null,
-      "note": "Peak rate. Off-peak (half price): $0.66 / $1.98.",
+      "note": "Peak rate. Off-peak (half price): $0.66 / $1.98. Peak is 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri.",
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "grok-4.7",
@@ -255,7 +255,7 @@
       "contextWindow": null,
       "note": "Prompts of 200K+ tokens are billed at $4 / $12.",
       "sourceUrl": "https://docs.x.ai/docs/models",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "grok-4.3",
@@ -268,7 +268,20 @@
       "contextWindow": null,
       "note": "1M context; 200K+ prompts at $2.50 / $5.",
       "sourceUrl": "https://docs.x.ai/docs/models",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "grok-build-0.1",
+      "name": "Grok Build 0.1",
+      "provider": "xAI",
+      "tier": "mid",
+      "input": 1,
+      "cachedInput": 0.2,
+      "output": 2,
+      "contextWindow": null,
+      "note": "Retired November 19, 2026 — xAI no longer serves this model, so these are its last published rates. 200K+ token prompts were billed at $2 / $0.40 / $4.",
+      "sourceUrl": "https://docs.x.ai/docs/models",
+      "lastChecked": "2026-12-08"
     }
   ],
   "plans": [
@@ -280,7 +293,7 @@
       "annualMonthlyEquivalent": null,
       "note": "Entry plan; may show ads.",
       "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "chatgpt-plus",
@@ -290,7 +303,7 @@
       "annualMonthlyEquivalent": null,
       "note": "GPT-6.2 models, Codex, deep research.",
       "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "chatgpt-pro-100",
@@ -300,7 +313,7 @@
       "annualMonthlyEquivalent": null,
       "note": "Higher Work and Codex usage.",
       "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "chatgpt-pro-200",
@@ -308,9 +321,19 @@
       "vendor": "OpenAI",
       "price": 200,
       "annualMonthlyEquivalent": null,
-      "note": "More usage; GPT-6.2 Sol in Codex.",
+      "note": "GPT-6.2 Sol Ultrafast in Codex; highest usage short of Pro 500.",
       "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "chatgpt-pro-500",
+      "name": "ChatGPT Pro 500",
+      "vendor": "OpenAI",
+      "price": 500,
+      "annualMonthlyEquivalent": null,
+      "note": "Ultrafast for GPT-6 Astra and GPT-6.1 Sol, plus twice the Pro 100 Work and Codex allowance.",
+      "sourceUrl": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-pro",
@@ -320,7 +343,7 @@
       "annualMonthlyEquivalent": 17,
       "note": "$17/mo if billed annually ($200 up front).",
       "sourceUrl": "https://www.anthropic.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-max",
@@ -330,7 +353,7 @@
       "annualMonthlyEquivalent": null,
       "note": "5x Pro usage + $100/mo API credits.",
       "sourceUrl": "https://www.anthropic.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "claude-ultra",
@@ -338,9 +361,9 @@
       "vendor": "Anthropic",
       "price": 200,
       "annualMonthlyEquivalent": null,
-      "note": "10x Pro weekly usage, no 5-hour cap.",
+      "note": "10x Pro weekly usage, no 5-hour cap, $200/mo API credits.",
       "sourceUrl": "https://www.anthropic.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "google-ai-plus",
@@ -380,7 +403,7 @@
       "annualMonthlyEquivalent": null,
       "note": "Includes $15/mo in AI credits.",
       "sourceUrl": "https://github.com/features/copilot/plans",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "copilot-pro-plus",
@@ -390,7 +413,17 @@
       "annualMonthlyEquivalent": null,
       "note": "Premium models + $70/mo credits.",
       "sourceUrl": "https://github.com/features/copilot/plans",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "copilot-max",
+      "name": "GitHub Copilot Max",
+      "vendor": "GitHub",
+      "price": 100,
+      "annualMonthlyEquivalent": null,
+      "note": "20,000 AI credits a month (10,000 base + 10,000 flex, $200 of usage); priority access to premium models.",
+      "sourceUrl": "https://github.com/features/copilot/plans",
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "cursor-plus",
@@ -399,8 +432,8 @@
       "price": 8,
       "annualMonthlyEquivalent": null,
       "note": "Grok models only on this tier.",
-      "sourceUrl": "https://cursor.com/pricing",
-      "lastChecked": "2026-11-25"
+      "sourceUrl": "https://grok.com/pricing",
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "cursor-premium",
@@ -409,8 +442,8 @@
       "price": 30,
       "annualMonthlyEquivalent": null,
       "note": "4x Plus usage; 3rd-party models at API price.",
-      "sourceUrl": "https://cursor.com/pricing",
-      "lastChecked": "2026-11-25"
+      "sourceUrl": "https://grok.com/pricing",
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "cursor-super",
@@ -419,8 +452,8 @@
       "price": 100,
       "annualMonthlyEquivalent": null,
       "note": "15x Plus usage.",
-      "sourceUrl": "https://cursor.com/pricing",
-      "lastChecked": "2026-11-25"
+      "sourceUrl": "https://grok.com/pricing",
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "mj-basic",
@@ -430,7 +463,7 @@
       "annualMonthlyEquivalent": 8,
       "note": "3.3 fast hours/mo.",
       "sourceUrl": "https://www.midjourney.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "mj-standard",
@@ -440,7 +473,7 @@
       "annualMonthlyEquivalent": 24,
       "note": "15 fast hours + unlimited Relax images.",
       "sourceUrl": "https://www.midjourney.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "mj-pro",
@@ -450,7 +483,7 @@
       "annualMonthlyEquivalent": 48,
       "note": "Stealth mode, 30 fast hours.",
       "sourceUrl": "https://www.midjourney.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "runway-standard",
@@ -460,7 +493,7 @@
       "annualMonthlyEquivalent": 12,
       "note": "625 credits/mo.",
       "sourceUrl": "https://runwayml.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "runway-pro",
@@ -470,7 +503,7 @@
       "annualMonthlyEquivalent": 28,
       "note": "2,250 credits/mo.",
       "sourceUrl": "https://runwayml.com/pricing",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     }
   ],
   "imageModels": [
@@ -522,7 +555,7 @@
       },
       "note": "Flat per image.",
       "sourceUrl": "https://docs.x.ai/docs/models",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "grok-imagine",
@@ -533,7 +566,7 @@
       },
       "note": "Flat per image (previous generation).",
       "sourceUrl": "https://docs.x.ai/docs/models",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     }
   ],
   "videoModels": [
@@ -544,7 +577,7 @@
       "perSecond": 0.02,
       "note": "Cheapest per-second video API we track.",
       "sourceUrl": "https://docs.x.ai/docs/models",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "grok-video-1.5",
@@ -553,7 +586,7 @@
       "perSecond": 0.08,
       "note": "Higher quality tier.",
       "sourceUrl": "https://docs.x.ai/docs/models",
-      "lastChecked": "2026-11-25"
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gemini-omni-1.2",
@@ -584,8 +617,24 @@
   ],
   "recentChanges": [
     {
+      "date": "2026-12-08",
+      "summary": "Whole model and consumer-plan set re-read against the providers' pages. The OpenAI long-context step is confirmed at 272,000 input tokens (not 200,000), OpenAI bills cache writes at $2.50 per 1M for 30 minutes or $5.00 for 12 hours, and Claude Ultra's $200/month API credit is now in its plan note."
+    },
+    {
+      "date": "2026-12-07",
+      "summary": "Personal AI assistants added to the agent calculator and the receipt: Pickle (Korea), Meta Muse Power and Maximum, Lindy Team and Perplexity Max, with the credits and limits each provider publishes."
+    },
+    {
+      "date": "2026-12-07",
+      "summary": "AI agent plans added: Manus, Devin, Replit, Lovable and the agent seats inside Claude, ChatGPT, Google and Grok plans, with a new agent-loop cost calculator at /agent-cost."
+    },
+    {
       "date": "2026-12-01",
       "summary": "Gemini 4 Carbon and Gemini 4 Argon left promotional pricing: $2.00 / $10.00 became $4.00 / $20.00 per 1M tokens, and cached input doubled from $0.10 to $0.20."
+    },
+    {
+      "date": "2026-11-19",
+      "summary": "Grok Build 0.1 is retired: xAI ended the model on November 19, 2026, so the table keeps only its last published rates ($1.00 / $0.20 / $2.00 per 1M tokens) with the retirement marked."
     },
     {
       "date": "2026-11-18",
@@ -596,27 +645,27 @@
     "openai": {
       "label": "OpenAI API pricing",
       "url": "https://developers.openai.com/api/docs/pricing",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "openaiChatGpt": {
       "label": "OpenAI ChatGPT plans + Pro tier help article",
       "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "anthropic": {
       "label": "Anthropic model pricing",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "anthropicPlans": {
       "label": "Claude plans and pricing",
       "url": "https://www.anthropic.com/pricing",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "google": {
       "label": "Gemini Developer API pricing",
       "url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "checked": "2026-12-01"
+      "checked": "2026-12-08"
     },
     "googlePlans": {
       "label": "Google AI plans (Google One)",
@@ -636,12 +685,12 @@
     "deepseek": {
       "label": "DeepSeek models and pricing",
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "xai": {
       "label": "xAI models and pricing",
       "url": "https://docs.x.ai/docs/models",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "openaiImage": {
       "label": "OpenAI image pricing + cost calculator",
@@ -651,22 +700,22 @@
     "githubCopilot": {
       "label": "GitHub Copilot plans",
       "url": "https://github.com/features/copilot/plans",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "cursor": {
-      "label": "Cursor pricing",
-      "url": "https://cursor.com/pricing",
-      "checked": "2026-11-25"
+      "label": "Grok plans (cursor.com/pricing redirects here)",
+      "url": "https://grok.com/pricing",
+      "checked": "2026-12-08"
     },
     "midjourney": {
       "label": "Midjourney subscription plans",
       "url": "https://www.midjourney.com/pricing",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     },
     "runway": {
       "label": "Runway pricing",
       "url": "https://runwayml.com/pricing",
-      "checked": "2026-11-25"
+      "checked": "2026-12-08"
     }
   }
 }
