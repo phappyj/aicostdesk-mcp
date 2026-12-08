@@ -5,13 +5,20 @@
  */
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { startServer } from './helpers.mjs';
 
+// Read the count from the bundled snapshot so adding a model does not break the test.
 const URL = {
   calculator: 'https://aicostdesk.com/llm-api-calculator',
   subscription: 'https://aicostdesk.com/subscription-vs-api',
   compare: 'https://aicostdesk.com/compare/'
 };
+
+const snapshot = JSON.parse(
+  await readFile(new globalThis.URL('../data/pricing.json', import.meta.url), 'utf8')
+);
+const MODEL_COUNT = snapshot.models.length;
 
 describe('aicostdesk-mcp over stdio', () => {
   let server;
@@ -45,16 +52,16 @@ describe('aicostdesk-mcp over stdio', () => {
     }
   });
 
-  test('list_llm_models returns 20 priced models with a checked date', async () => {
+  test(`list_llm_models returns ${MODEL_COUNT} priced models with a checked date`, async () => {
     const { response, text } = await server.callTool('list_llm_models', {});
     assert.ok(!response.result.isError, text);
-    assert.match(text, /20 LLM API models/);
+    assert.match(text, new RegExp(`${MODEL_COUNT} LLM API models`));
     assert.match(text, /Prices checked \d{4}-\d{2}-\d{2}/);
     assert.match(text, /\| GPT-6\.2 Sol \| gpt-6\.2-sol \| OpenAI \| mid \| \$2\.00 \| \$0\.10 \| \$10\.00 \|/);
     assert.match(text, /gemini-4-carbon/);
     assert.match(text, /https:\/\/aicostdesk\.com/);
     const rows = text.split('\n').filter((line) => line.startsWith('| ') && line.includes('| $'));
-    assert.equal(rows.length, 20, 'one table row per model');
+    assert.equal(rows.length, MODEL_COUNT, 'one table row per model');
   });
 
   test('list_llm_models filters by provider and tier', async () => {

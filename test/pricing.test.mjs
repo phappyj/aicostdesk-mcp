@@ -126,9 +126,13 @@ describe('formatting', () => {
 });
 
 describe('snapshot integrity', () => {
-  test('covers 20 models, 20 plans and the current check date', () => {
-    assert.equal(dataset.models.length, 20);
-    assert.equal(dataset.plans.length, 20);
+  test('covers at least 20 models, 20 plans and the current check date', () => {
+    assert.ok(dataset.models.length >= 20, `models: ${dataset.models.length}`);
+    assert.ok(dataset.plans.length >= 20, `plans: ${dataset.plans.length}`);
+    const ids = dataset.models.map((m) => m.id);
+    assert.equal(new Set(ids).size, ids.length, 'model ids are unique');
+    const planIds = dataset.plans.map((p) => p.id);
+    assert.equal(new Set(planIds).size, planIds.length, 'plan ids are unique');
     assert.match(dataset.lastUpdated, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(dataset.source, 'https://aicostdesk.com');
   });
@@ -143,10 +147,10 @@ describe('snapshot integrity', () => {
     }
   });
 
-  test('the Gemini 4 re-check from 2026-12-01 is in the data', () => {
+  test('the Gemini 4 re-check is in the data', () => {
     const carbon = model('gemini-4-carbon');
     assert.equal(carbon.input, 4);
     assert.equal(carbon.output, 20);
-    assert.equal(carbon.lastChecked, '2026-12-01');
+    assert.equal(carbon.lastChecked, dataset.lastUpdated);
   });
 });
