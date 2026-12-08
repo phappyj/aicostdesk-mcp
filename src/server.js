@@ -18,7 +18,7 @@ export const SERVER_NAME = 'aicostdesk-mcp';
 const INSTRUCTIONS = `AI Cost Desk (${SITE_URL}) answers "what will this cost?" for LLM APIs and AI plans.
 
 Tools:
-- list_llm_models: 20 API models with input / cached-input / output prices per 1M tokens, the date each was checked and scheduled price changes.
+- list_llm_models: the tracked LLM API models with input / cached-input / output prices per 1M tokens, the date each was checked and scheduled price changes.
 - calculate_api_cost: monthly and yearly bill for a workload on one model, plus cheaper alternatives.
 - compare_subscription_vs_api: flat monthly plan ($20 ChatGPT Plus, $20 Claude Pro, …) versus pay-per-token at a daily message volume, with the break-even volume.
 - compare_two_models: same workload on two models, side by side.

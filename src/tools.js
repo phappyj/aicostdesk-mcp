@@ -31,7 +31,7 @@ export const TOOLS = [
     name: 'list_llm_models',
     title: 'List LLM API models and prices',
     description:
-      'Lists the LLM API models AI Cost Desk tracks (20 models from OpenAI, Anthropic, Google, ' +
+      'Lists the LLM API models AI Cost Desk tracks (OpenAI, Anthropic, Google, ' +
       'DeepSeek and xAI) with input, cached-input and output prices per 1,000,000 tokens, the date ' +
       'each price was last read from the provider\'s own page, and any scheduled price change. ' +
       'Use it to look up a model id or to scan the price table before a cost call (calculate_api_cost, ' +
@@ -520,7 +520,7 @@ function calculateApiCost(args, { dataset, meta }) {
       if (cheapest) {
         lines.push(
           '',
-          `This is the cheapest of the 20 models tracked for this workload. Next: ${cheapest.model.name} at ${money(
+          `This is the cheapest of the ${models.length} models tracked for this workload. Next: ${cheapest.model.name} at ${money(
             cheapest.cost.monthly
           )}/month.`
         );
