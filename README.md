@@ -13,7 +13,7 @@ It answers three questions inside Claude Desktop, Cursor, Claude Code or any MCP
 - "What would 3,000 requests a day at 1,500 in / 500 out cost me per month, and which model is cheaper?"
 - "I send 60 messages a day — is ChatGPT Plus at $20 or paying for the API the better deal?"
 
-Every figure comes from [AI Cost Desk](https://aicostdesk.com): 21 LLM API models from OpenAI,
+Every figure comes from [AI Cost Desk](https://aicostdesk.com): 22 LLM API models from OpenAI,
 Anthropic, Google, DeepSeek and xAI, each rate read from the provider's own pricing page and dated.
 The JSON this server reads is the same file the site's calculators use, so a desk number and a
 server number cannot disagree.
