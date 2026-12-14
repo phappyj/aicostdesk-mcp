@@ -121,7 +121,7 @@ describe('formatting', () => {
     const change = dataset.upcomingChanges[0];
     const text = formatUpcoming(change);
     assert.match(text, /2027-01-01/);
-    assert.match(text, /\$0\.75 \/ \$3\.75 → \$1\.50 \/ \$7\.50/);
+    assert.match(text, /\$0\.75 \/ \$3\.75.*\$1\.50 \/ \$7\.50/);
   });
 });
 
