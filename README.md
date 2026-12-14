@@ -28,7 +28,7 @@ online with [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to 
 
 | Tool | What it does | Main inputs |
 | --- | --- | --- |
-| `list_llm_models` | Lists the 21 models with input, cached-input and output price per 1M tokens, the day each was checked, and scheduled price changes. | `provider`, `tier`, `sort`, `limit` |
+| `list_llm_models` | Lists the 22 models with input, cached-input and output price per 1M tokens, the day each was checked, and scheduled price changes. | `provider`, `tier`, `sort`, `limit` |
 | `calculate_api_cost` | Monthly and yearly bill for a workload on one model, per-request cost, and the cheapest alternatives for the same tokens. | `model`, `input_tokens`, `output_tokens`, `requests_per_day`, `days_per_month`, `cache_hit_rate` |
 | `compare_subscription_vs_api` | A flat plan (ChatGPT Plus, Claude Pro, Cursor, …) versus metered API at a daily message volume, with the break-even volume. | `plan` or `monthly_price`, `model`, `messages_per_day`, `input_tokens`, `output_tokens` |
 | `compare_two_models` | Two models on the same workload, side by side, with the monthly difference. | `model_a`, `model_b`, `input_tokens`, `output_tokens`, `requests_per_day` |
