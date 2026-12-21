@@ -520,7 +520,7 @@ function calculateApiCost(args, { dataset, meta }) {
       if (cheapest) {
         lines.push(
           '',
-          `This is the cheapest of the ${models.length} models tracked for this workload. Next: ${cheapest.model.name} at ${money(
+          `This is the cheapest of the ${dataset.models.length} models tracked for this workload. Next: ${cheapest.model.name} at ${money(
             cheapest.cost.monthly
           )}/month.`
         );
