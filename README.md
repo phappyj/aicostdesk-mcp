@@ -1,5 +1,7 @@
 # aicostdesk-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-phappyj-aicostdesk-mcp-05287ec9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-phappyj-aicostdesk-mcp-05287ec9)
+
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/phappyj/aicostdesk-mcp) [<img src="https://serverdex.io/brand/badge.svg" alt="AI Cost Desk — listed on Serverdex" height="20">](https://serverdex.io/server/io-github-phappyj-aicostdesk-mcp?utm_source=badge)
 
 [![AI Cost Desk MCP server](https://mcprush.com/badge/ai-cost-desk-mcp/card.svg)](https://mcprush.com/to/ai-cost-desk-mcp?ref=badge)
