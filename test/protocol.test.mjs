@@ -132,7 +132,8 @@ describe('aicostdesk-mcp over stdio', () => {
       messages_per_day: 40
     });
     assert.ok(!response.result.isError, text);
-    assert.match(text, /Claude Pro — \$20\.00\/month \(Anthropic\) vs Claude Sonnet 5\.5 API/);
+    // The default model is the current Sonnet, whichever version the snapshot lists first.
+    assert.match(text, /Claude Pro — \$20\.00\/month \(Anthropic\) vs Claude Sonnet \d+(\.\d+)? API/);
     // 900 × $2 + 700 × $10 = $0.0088/message → $10.56/month at 40 × 30 messages.
     assert.match(text, /API at this volume\s+\$10\.56\/month/);
     assert.match(text, /API is \$9\.44\/month cheaper/);
