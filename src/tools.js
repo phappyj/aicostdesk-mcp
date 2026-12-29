@@ -225,7 +225,7 @@ export const TOOLS = [
           type: 'string',
           description:
             'API model to compare against. Default: the plan vendor\'s mid-tier model ' +
-            '(e.g. Claude Pro → claude-sonnet-5.5), or a mid-tier model for a custom price.'
+            '(e.g. Claude Pro → the current Claude Sonnet), or a mid-tier model for a custom price.'
         },
         messages_per_day: {
           type: 'number',

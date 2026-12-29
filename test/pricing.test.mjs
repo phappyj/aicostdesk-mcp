@@ -80,18 +80,26 @@ describe('lookups', () => {
   test('resolves by id, name and a unique fragment', () => {
     assert.equal(model('gpt-6.2-sol').name, 'GPT-6.2 Sol');
     assert.equal(model('Claude Sonnet 5.5').id, 'claude-sonnet-5.5');
-    assert.equal(model('sonnet').id, 'claude-sonnet-5.5');
+    // A version fragment stays unique when a newer model of the same family is added.
+    assert.equal(model('sonnet 5.5').id, 'claude-sonnet-5.5');
     assert.equal(model('fable').id, 'claude-fable-5.2');
   });
 
   test('reports ambiguity instead of guessing', () => {
     assert.throws(() => model('claude'), /matches \d+ models/);
+    // Two Sonnet versions are listed, so the bare family name is ambiguous too.
+    assert.throws(() => model('sonnet'), /matches \d+ models/);
   });
 
   test('resolves plans and picks the vendor mid tier as the default model', () => {
     const plan = resolvePlan(dataset, 'Claude Pro');
     assert.equal(plan.id, 'claude-pro');
-    assert.equal(defaultModelForPlan(dataset, plan).id, 'claude-sonnet-5.5');
+    // The vendor's first mid-tier model in the snapshot (the current Sonnet), so a new
+    // Sonnet release in the weekly snapshot does not break this test.
+    const expected = dataset.models.find((m) => m.provider === 'Anthropic' && m.tier === 'mid');
+    const chosen = defaultModelForPlan(dataset, plan);
+    assert.equal(chosen.id, expected.id);
+    assert.match(chosen.name, /^Claude Sonnet /);
     assert.equal(resolvePlan(dataset, 'chatgpt-plus').price, 20);
   });
 
